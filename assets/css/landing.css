@@ -1,0 +1,41 @@
+/* Басты бет (PHYSICS LAB 8): атау, қасиеттер және кіру картасы */
+:root { --ink: #4b3f72; --text: #4f4870; --muted: #7c7299; --accent: #9b7bf2; --accent-d: #7f5ee0; --line: rgba(181,160,235,.45); --card: rgba(255,255,255,.78); --err: #c0395f; }
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; }
+body { font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; color: var(--text); line-height: 1.55;
+  background: radial-gradient(1100px 600px at 10% -10%, #e6dcff 0, transparent 60%), radial-gradient(900px 600px at 100% 10%, #ffd9ea 0, transparent 55%), radial-gradient(900px 600px at 50% 110%, #cfeaff 0, transparent 60%), #f7f1ff; background-attachment: fixed; }
+.lp-top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; max-width: 1120px; margin: 0 auto; padding: 1rem 1.25rem; }
+.lp-brand { display: flex; align-items: center; gap: .7rem; text-decoration: none; color: var(--ink); font-weight: 700; letter-spacing: .02em; }
+.lp-logo { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: #fff; border: 1.5px solid var(--accent); }
+.lp-lang { display: inline-flex; align-items: center; background: rgba(255,255,255,.7); border: 1px solid var(--line); border-radius: 999px; padding: .15rem; }
+.lp-lang button { border: 0; background: transparent; padding: .3rem .8rem; border-radius: 999px; font: inherit; font-size: .85rem; font-weight: 600; color: var(--muted); cursor: pointer; }
+.lp-lang button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+.lp-main { max-width: 1120px; margin: 0 auto; padding: 1.5rem 1.25rem 3rem; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .85fr); gap: 2.5rem; align-items: start; }
+.lp-eyebrow { display: inline-block; font-size: .8rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent-d); background: rgba(155,123,242,.14); padding: .25rem .7rem; border-radius: 999px; }
+.lp-h1 { margin: .8rem 0 .6rem; font-size: clamp(2rem, 4.6vw, 3.1rem); line-height: 1.1; color: var(--ink); letter-spacing: -.01em; }
+.lp-lead { margin: 0 0 1.6rem; font-size: 1.08rem; color: var(--text); max-width: 38rem; }
+.lp-props { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem; }
+.lp-prop { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 1rem 1.1rem; backdrop-filter: blur(6px); }
+.lp-prop b { display: block; color: var(--ink); font-size: 1rem; margin-bottom: .2rem; }
+.lp-prop span { font-size: .9rem; color: var(--muted); }
+.lp-prop .lp-ic { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; background: rgba(155,123,242,.16); color: var(--accent-d); margin-bottom: .5rem; }
+.lp-stats { display: flex; flex-wrap: wrap; gap: .5rem 1.4rem; margin-top: 1.4rem; font-size: .92rem; color: var(--muted); }
+.lp-stats b { color: var(--ink); font-size: 1.15rem; margin-right: .25rem; }
+.lp-login { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 1.4rem; box-shadow: 0 18px 48px rgba(120, 90, 200, .16); backdrop-filter: blur(8px); position: sticky; top: 1rem; }
+.lp-tabs { display: grid; grid-template-columns: 1fr 1fr; background: rgba(155,123,242,.12); border-radius: 14px; padding: .25rem; margin-bottom: 1.2rem; }
+.lp-tabs button { border: 0; background: transparent; padding: .65rem .5rem; border-radius: 11px; font: inherit; font-weight: 700; color: var(--muted); cursor: pointer; }
+.lp-tabs button[aria-selected="true"] { background: #fff; color: var(--accent-d); box-shadow: 0 2px 8px rgba(120,90,200,.15); }
+.lp-pane[hidden] { display: none; }
+.lp-label { display: block; font-weight: 600; color: var(--ink); margin: .8rem 0 .3rem; }
+.lp-input { width: 100%; padding: .8rem 1rem; border: 1.5px solid transparent; background: rgba(155,123,242,.1); border-radius: 12px; font: inherit; color: var(--ink); }
+.lp-input:focus { outline: none; border-color: var(--accent); background: #fff; }
+.lp-pw { position: relative; } .lp-pw .lp-input { padding-right: 3rem; }
+.lp-eye { position: absolute; right: .5rem; top: 50%; transform: translateY(-50%); border: 0; background: transparent; padding: .4rem; cursor: pointer; color: var(--muted); }
+.lp-btn { display: block; width: 100%; margin-top: 1.1rem; padding: .85rem 1rem; border: 0; border-radius: 14px; background: var(--accent); color: #fff; font: inherit; font-weight: 700; font-size: 1.02rem; cursor: pointer; text-align: center; text-decoration: none; }
+.lp-btn:hover { background: var(--accent-d); } .lp-btn[disabled] { opacity: .6; cursor: progress; }
+.lp-msg { min-height: 1.3rem; margin: .7rem 0 0; font-size: .9rem; color: var(--err); }
+.lp-note { margin: .9rem 0 0; font-size: .9rem; color: var(--muted); text-align: center; }
+.lp-note a { color: var(--accent-d); font-weight: 700; text-decoration: none; }
+.lp-foot { max-width: 1120px; margin: 0 auto; padding: 0 1.25rem 2rem; font-size: .85rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; }
+.lp-foot a { color: var(--accent-d); text-decoration: none; }
+@media (max-width: 860px) { .lp-main { grid-template-columns: 1fr; } .lp-login { position: static; order: -1; } .lp-props { grid-template-columns: 1fr; } }

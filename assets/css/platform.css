@@ -1,0 +1,74 @@
+/* Профиль, кабинет, синхрондау индикаторы, сабақ статустары, мұғалім пікірі (physics-lab-8 v9) */
+.sync-chip { display: inline-flex; align-items: center; gap: .35rem; font-size: .72rem; font-weight: 500; padding: .2rem .55rem; border-radius: 999px; border: 1px solid var(--line); background: var(--surface-2); color: var(--muted); white-space: nowrap; }
+.sync-chip::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--line-strong); }
+.sync-chip.sync-saved { color: var(--ok); border-color: var(--ok-line); background: var(--ok-soft); } .sync-chip.sync-saved::before { background: var(--ok); }
+.sync-chip.sync-saving { color: var(--accent); border-color: var(--accent-line); background: var(--accent-soft); } .sync-chip.sync-saving::before { background: var(--accent); animation: pf-pulse 1s infinite; }
+.sync-chip.sync-offline, .sync-chip.sync-relink { color: var(--err); border-color: var(--err-line); background: var(--err-soft); } .sync-chip.sync-offline::before, .sync-chip.sync-relink::before { background: var(--err); }
+.sync-chip.sync-pending { color: var(--warn); border-color: var(--warn-line); background: var(--warn-soft); } .sync-chip.sync-pending::before { background: var(--warn); }
+@keyframes pf-pulse { 50% { opacity: .35; } }
+.pf-btn { display: inline-flex; align-items: center; gap: .4rem; max-width: 15rem; }
+.pf-btn span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pf-btn.has-profile { border-color: var(--accent-line); background: var(--accent-soft); }
+@media (max-width: 720px) { .pf-btn span:last-child { display: none; } .sync-chip { font-size: .66rem; padding: .15rem .45rem; } }
+
+.pf-overlay { position: fixed; inset: 0; z-index: 9000; background: rgba(15, 23, 42, .55); display: flex; align-items: center; justify-content: center; padding: 1rem; overflow: auto; }
+.pf-box { position: relative; background: var(--surface); color: var(--text); border-radius: 12px; box-shadow: var(--shadow-lg); width: min(30rem, 100%); max-height: 92vh; overflow: auto; padding: 1.4rem 1.5rem; display: flex; flex-direction: column; gap: .8rem; }
+.pf-box h2 { margin: 0; font-size: 1.15rem; color: var(--ink); }
+.pf-x { position: absolute; top: .7rem; right: .7rem; }
+.pf-intro { margin: 0; color: var(--muted); font-size: .9rem; }
+.pf-field { display: flex; flex-direction: column; gap: .3rem; font-size: .85rem; font-weight: 500; color: var(--slate); }
+.pf-field input, .pf-field select, .pf-code-in { font: inherit; font-size: 1rem; padding: .55rem .7rem; border: 1px solid var(--line-strong); border-radius: var(--r-sm); background: var(--surface); color: var(--text); }
+.pf-code-in { letter-spacing: .12em; text-transform: uppercase; font-family: var(--mono); }
+.pf-field input:focus, .pf-field select:focus, .pf-code-in:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.pf-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin: .2rem 0; }
+.pf-status { min-height: 1.1rem; font-size: .85rem; } .pf-status.err { color: var(--err); }
+.pf-code { display: flex; align-items: center; gap: .8rem; flex-wrap: wrap; padding: .8rem 1rem; border: 1px dashed var(--accent-line); background: var(--accent-soft); border-radius: var(--r); }
+.pf-code code { font-family: var(--mono); font-size: 1.5rem; letter-spacing: .12em; color: var(--ink); user-select: all; }
+
+.pf-cab { padding: 1.4rem 1.6rem; }
+.pf-cab h1 { margin: .1rem 0 .4rem; }
+.pf-sub { margin: 0 0 .6rem; display: flex; gap: .5rem; flex-wrap: wrap; align-items: center; }
+.pf-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); gap: .7rem; margin: 1rem 0; }
+.pf-stat { border: 1px solid var(--line); border-radius: var(--r); padding: .8rem .9rem; background: var(--surface-2); }
+.pf-stat-v { font-size: 1.7rem; font-weight: 700; color: var(--ink); line-height: 1.1; font-variant-numeric: tabular-nums; }
+.pf-stat-l { font-size: .78rem; color: var(--muted); margin-top: .2rem; } .pf-stat-s { font-size: .75rem; color: var(--muted); }
+.pf-objs { display: flex; flex-direction: column; gap: .7rem; }
+.pf-obj-head { display: flex; gap: .6rem; align-items: baseline; flex-wrap: wrap; font-size: .88rem; }
+.pf-obj-text { flex: 1 1 14rem; color: var(--slate); } .pf-obj-pts { font-variant-numeric: tabular-nums; color: var(--muted); }
+.pf-bar { height: 8px; border-radius: 99px; background: var(--surface-3); overflow: hidden; margin-top: .3rem; }
+.pf-bar span { display: block; height: 100%; background: var(--accent); border-radius: 99px; transition: width .4s ease; }
+.pf-comment { border-left: 2px solid var(--accent-line); padding: .4rem .8rem; margin: .5rem 0; background: var(--accent-soft); border-radius: 0 var(--r-sm) var(--r-sm) 0; }
+.pf-comment-h { font-size: .78rem; color: var(--muted); } .pf-comment p { margin: .2rem 0 0; }
+
+.lesson-btn { position: relative; }
+.lesson-st { display: inline-block; font-size: .64rem; font-weight: 600; line-height: 1; padding: .18rem .4rem; border-radius: 99px; background: var(--surface-3); color: var(--muted); margin-left: auto; white-space: nowrap; }
+.lesson-st.st-in_progress { background: var(--warn-soft); color: var(--warn); }
+.lesson-st.st-submitted { background: var(--accent-soft); color: var(--accent); }
+.lesson-st.st-review { background: var(--warn-soft); color: var(--warn); }
+.lesson-st.st-graded { background: var(--ok-soft); color: var(--ok); }
+.status-chip.lesson-st { padding: .2rem .5rem; margin-left: 0; }
+.status-chip.lesson-st::before { display: none; }
+
+.lesson-finish { margin-top: 1rem; }
+.lesson-finish .ts-title { margin: 0 0 .4rem; }
+.teacher-fb { margin: .8rem 0 0; padding: .7rem .9rem; border: 1px solid var(--ok-line); background: var(--ok-soft); border-radius: var(--r); }
+.teacher-fb h4 { margin: 0 0 .3rem; font-size: .9rem; display: flex; align-items: center; gap: .35rem; color: var(--ok); }
+.teacher-fb .tf-pts { margin: .2rem 0; font-weight: 600; } .teacher-fb .tf-comment { margin: .2rem 0; white-space: pre-wrap; }
+.notice.teacher-fb-note { border-left-color: var(--ok); background: var(--ok-soft); }
+
+/* Жіберілген жұмыс: өзгерту жабық (сервер де тексереді) */
+.work-locked .task-card .task-section, .task-card.task-locked .task-section { pointer-events: none; opacity: .78; }
+.work-locked .task-card .task-actions .btn-primary, .work-locked .task-card .task-actions .icon-btn:last-child, .task-card.task-locked .task-actions .btn-primary, .task-card.task-locked .task-actions .icon-btn:last-child { pointer-events: none; opacity: .45; }
+html[data-scheme="bw"] .sync-chip, html[data-scheme="by"] .sync-chip { border-color: #fff; }
+
+/* ── Бағалар / тексерілген жұмыс / хабарландырулар (оқушы) ── */
+.pf-grades { margin-top: 1rem; } .pf-grades-t td.pf-gc { max-width: 18rem; font-size: .85rem; color: var(--muted); }
+.pf-grades-t tr.pf-new { background: var(--accent-soft); }
+.gv-task { margin: .8rem 0; padding: 1rem; } .gv-task-h { margin-bottom: .5rem; }
+.gv-cond { margin: .5rem 0; } .gv-hist { padding-left: 1.2rem; font-size: .9rem; }
+.pf-notices { position: fixed; right: 1rem; bottom: 1rem; z-index: 9500; display: flex; flex-direction: column; gap: .6rem; width: min(24rem, calc(100vw - 2rem)); }
+.pf-notice { background: var(--surface); border: 1px solid var(--line-strong); border-left: 4px solid var(--accent); border-radius: 10px; box-shadow: var(--shadow-lg); padding: .8rem 1rem; }
+.pf-notice-returned { border-left-color: var(--warn); } .pf-notice-graded { border-left-color: var(--ok); }
+.pf-notice-t { font-size: .92rem; margin-bottom: .6rem; } .pf-notice-a { display: flex; gap: .5rem; flex-wrap: wrap; }
+#btnProfile.has-notify { position: relative; } #btnProfile.has-notify::after { content: ''; position: absolute; top: 3px; right: 3px; width: 9px; height: 9px; border-radius: 50%; background: var(--warn); border: 2px solid var(--surface); }
+.returned-banner b { color: var(--warn); }
